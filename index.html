@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Livros na Biblioteca Escolar</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset básico e aplicação da fonte no site todo */
+        * {
+            box-sizing: border-box;
+            /* Aplica a fonte Fredoka em tudo (fica mais harmônico) */
+            font-family: 'Fredoka', sans-serif; 
+        }
+
+        body {
+            background-color: #ffe0f8; /* Fundo Rosa Suave */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column; /* Organiza itens em coluna */
+        }
+
+        .portal-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            padding: 20px;
+            z-index: 10; /* Fica acima do laço */
+        }
+
+        .header-logo {
+            margin-bottom: 40px;
+        }
+
+        .header-logo h1 {
+            /* A fonte Fredoka já está aplicada no '*', mas reforçamos aqui */
+            font-family: 'Fredoka', sans-serif; 
+            color: #c24ca89d;
+            font-size: 3em;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .header-logo p {
+            color: #777;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        /* Grid de Cartões de Menu */
+        .menu-grid {
+            display: flex;
+            justify-content: center; /* Centraliza o cartão */
+            gap: 20px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(255, 117, 220, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: #333;
+            border-bottom: 5px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 350px; /* Limita largura do cartão */
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgb(255, 148, 228);
+            border-bottom: 5px solid #f370ff;
+        }
+
+        .icone {
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: #ff36ab;
+        }
+
+        .titulo-card {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #ff58e3b2;
+        }
+
+        .desc-card {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .bow-img {
+            max-width: 400px;
+            width: 80%;
+            height: auto;
+            min-height: 50px; 
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        <div class="header-logo">
+            <h1>Biblioteca Escolar</h1>
+            <p>Cadastro de Livros</p>
+        </div>
+
+        <div class="menu-grid">
+            <a href="formulario.html" class="menu-item">
+                <div class="icone">📖</div>
+                <div class="titulo-card">Cadastrar Livro</div>
+                <div class="desc-card">Preencha o cadastro dos Livros</div>
+            </a>
+        </div>
+    </div>
+    
+    <img src="img/laço.png" alt="Laço decorativo" class="bow-img">
+
+</body>
+</html>
+

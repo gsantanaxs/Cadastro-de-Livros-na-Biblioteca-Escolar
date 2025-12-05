@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <link rel="stylesheet" href="form.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardiã dos Livros</title>
+</head>
+<body>
+    <form id="form-cadastro" class="card">
+        <h1>Guardiã dos Livros</h1>
+        <h3>Cadastro de Livros - Biblioteca Escolar</h3>
+        <hr style="border: 0; border-top: 1px solid #ff94f1; margin-bottom: 25px;">
+
+        <label for="nome">Nome do Livro:</label>
+        <input type="text" name="nome" id="nome" required autofocus>
+
+        <label for="email">Nome do Autor:</label>
+        <input type="text" name="auth" id="auth" required placeholder>
+
+        <label for="telefone">Nome da editora:</label>
+        <input type="text" name="nomeed" id="nomeed" required>
+
+
+        <div class="row-dupla">
+            <div class="campo-metade">
+                <label for="peso">Quantidade de páginas:</label>
+                <input type="number" name="pag" id="pag" required step="01">
+            </div>
+            <div class="campo-metade">
+                <label for="altura">Quantidade de capítulos:</label>
+                <input type="number" name="cap" id="cap" required step="01">
+            </div>
+        </div>
+
+        <label for="foto">Foto do Livro:</label>
+        <input type="file" name="foto" id="foto" required>
+
+
+        <fieldset>
+            <legend>Gênero Literário</legend>
+            <label class="opcao-inline"><input type="checkbox" name="genero" value="Romance"> Romance</label>
+            <label class="opcao-inline"><input type="checkbox" name="genero" value="Terror"> Terror</label>
+            <label class="opcao-inline"><input type="checkbox" name="genero" value="Suspense"> Suspense</label>
+            <label class="opcao-inline"><input type="checkbox" name="genero" value="Fantasia"> Fantasia</label>
+            <label class="opcao-inline"><input type="checkbox" name="genero" value="Comédia"> Comédia</label>
+            <label class="opcao-inline"><input type="checkbox" name="genero" value="Drama"> Drama</label>
+            <label class="opcao-inline"><input type="checkbox" name="genero" value="Poesia"> Poesia</label>
+        </fieldset>
+
+        <label for="objetivo">Tempo disponível para aluguel:</label>
+        <select name="objetivo" id="objetivo" required>
+            <option value="">Selecione...</option>
+            <option value="10 Dias">10 Dias</option>
+            <option value="15 Dias">15 Dias</option>
+            <option value="20 Dias">20 Dias</option>
+            <option value="25 Dias">25 Dias</option>
+            <option value="30 Dias">30 Dias</option>
+        </select>
+
+        <label for="informacoes">Observações do Estado do Livro:</label>
+        <textarea name="informacoes" id="informacoes" rows="4" maxlength="200"></textarea>
+
+        <button type="submit" class="btn-enviar">Cadastrar</button>
+        
+        <br><br>
+        <a href="index.html" style="display:block; text-align:center; color:#f076ea; text-decoration:none;">&larr; Voltar ao Menu</a>
+    </form> 
+
+    <script>
+        document.getElementById('form-cadastro').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            // --- Lógica Corrigida para ler os SEUS IDs ---
+
+            // 1. Pegar foto
+            const inputFoto = document.getElementById('foto');
+            let nomeArquivoFoto = "Nenhuma foto selecionada";
+            if (inputFoto.files.length > 0) {
+                nomeArquivoFoto = inputFoto.files[0].name;
+            }
+
+            // 2. Pegar os Gêneros (que no seu HTML chama 'genero', não 'dias')
+            const generosSelecionados = Array.from(document.querySelectorAll('input[name="genero"]:checked'))
+                                          .map(cb => cb.value).join(', ');
+            
+            // 3. Pegar os valores usando os IDs que VOCÊ definiu (peso, altura, text, telefone)
+            const dados = {
+                nome: document.getElementById('nome').value,
+                autor: document.getElementById('auth').value,         // ID 'text'
+                editora: document.getElementById('nomeed').value,   // ID 'telefone'
+                paginas: document.getElementById('pag').value,       // ID 'peso'
+                capitulos: document.getElementById('cap').value,   // ID 'altura'
+                foto: nomeArquivoFoto,
+                generos: generosSelecionados || "Nenhum selecionado",
+                tempo: document.getElementById('objetivo').value,     // ID 'objetivo'
+                obs: document.getElementById('informacoes').value
+            };
+
+            // Salva e Redireciona
+            localStorage.setItem('dadosLivro', JSON.stringify(dados));
+            window.location.href = 'relatorio.html';
+        });
+    </script>
+</body>
+</html>
